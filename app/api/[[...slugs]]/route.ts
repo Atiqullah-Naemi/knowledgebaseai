@@ -1,0 +1,11 @@
+import { app } from "@/app/api/elysia/app"
+
+export const runtime = "nodejs"
+
+export const GET = app.fetch
+export const POST = app.fetch
+export const PUT = app.fetch
+export const PATCH = app.fetch
+export const DELETE = app.fetch
+export const HEAD = app.fetch
+export const OPTIONS = app.fetch

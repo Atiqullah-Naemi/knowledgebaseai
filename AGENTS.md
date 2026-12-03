@@ -32,7 +32,7 @@
 ## API routes and end-to-end types
 
 - Implement every API endpoint in Elysia.js. All HTTP verbs, validation, authentication checks, status codes, and response handling belong in Elysia or its plugins. Do not implement endpoints in Next.js Route Handlers, pages/api, or Server Actions.
-- Serve Elysia through its own server entry point in this single package. Configure the web app to reach its API origin. Do not add an app/api catch-all adapter. Keep database access and server credentials on the server.
+- Serve Elysia through its Next js integrations. Keep database access and server credentials on the server.
 - Chain route registration in each Elysia module and compose the modules into the final app. Export type App = typeof app from that fully composed instance so Eden can infer every route.
 - In lib/api/client.ts, use a type-only import of App and create the client with treaty<App>(apiOrigin) from @elysiajs/eden. Use this client for application API calls, including form submissions and mutations.
 - Define request and response schemas with their Elysia routes. Let Eden infer params, query, body, success, and error types. Handle typed errors before consuming success data. Do not duplicate API interfaces, bypass Eden with raw fetch calls, or cast responses to force a match.

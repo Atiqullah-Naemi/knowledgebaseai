@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import { usePathname } from "next/navigation"
 import type { ReactNode } from "react"
 import { Box, House, Layers, MessageSquare, Settings } from "lucide-react"
 import {
@@ -18,13 +19,14 @@ import {
 } from "@/components/ui/sidebar"
 
 const upcomingItems = [
-  { label: "Knowledge Base", icon: Layers },
-  { label: "AI Chat", icon: MessageSquare },
-  { label: "Settings", icon: Settings },
+  { label: "Knowledge Base", icon: Layers, href: "/knowledge-base" },
+  { label: "AI Chat", icon: MessageSquare, href: null },
+  { label: "Settings", icon: Settings, href: null },
 ]
 
 function DashboardSidebar() {
   const { setOpenMobile } = useSidebar()
+  const pathname = usePathname()
 
   return (
     <Sidebar className="[--sidebar-primary:var(--color-blue-600)] [--sidebar-accent-foreground:var(--sidebar-primary)] [--sidebar-accent:color-mix(in_oklch,var(--sidebar-primary)_8%,var(--background))]">
@@ -46,8 +48,8 @@ function DashboardSidebar() {
                 <SidebarMenuItem>
                   <SidebarMenuButton
                     size="lg"
-                    isActive
-                    aria-current="page"
+                    isActive={pathname === "/dashboard"}
+                    aria-current={pathname === "/dashboard" ? "page" : undefined}
                     className="gap-4 rounded-xl px-4"
                     render={<Link href="/dashboard" />}
                     onClick={() => setOpenMobile(false)}
@@ -56,12 +58,16 @@ function DashboardSidebar() {
                     <span>Dashboard</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
-                {upcomingItems.map(({ label, icon: Icon }) => (
+                {upcomingItems.map(({ label, icon: Icon, href }) => (
                   <SidebarMenuItem key={label}>
                     <SidebarMenuButton
                       size="lg"
-                      disabled
-                      title={`${label} — coming soon`}
+                      disabled={!href}
+                      isActive={pathname === href}
+                      aria-current={pathname === href ? "page" : undefined}
+                      render={href ? <Link href={href} /> : undefined}
+                      onClick={() => setOpenMobile(false)}
+                      title={href ? label : `${label} — coming soon`}
                       className="gap-4 rounded-xl px-4"
                     >
                       <Icon aria-hidden="true" />
