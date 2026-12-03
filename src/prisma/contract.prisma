@@ -1,0 +1,182 @@
+// use prisma-8
+
+types {
+  Embedding = pgvector.Vector(1536)
+}
+
+enum DocumentStatus {
+PENDING
+PROCESSING
+INDEXED
+FAILED
+}
+
+enum MessageRole {
+  USER
+  ASSISTANT
+  SYSTEM
+}
+
+enum IngestionStatus {
+PENDING
+RUNNING
+COMPLETED
+FAILED
+}
+
+model KnowledgeBase {
+  id String @id @onCreate(uuid())
+  name String
+  description String?
+  documents Document[]
+  conversations Conversation[]
+  settings Settings?
+  createdAt DateTime @onCreate(now())
+  updatedAt DateTime @onCreate(now()) @onUpdate(now())
+}
+
+model Document {
+  id String @id @onCreate(uuid())
+  name String
+  fileUrl String
+  fileKey String
+  mimeType String
+  size Int
+  pageCount Int?
+  content String?
+  status DocumentStatus @default(PENDING)
+  error String?
+  indexedAt DateTime
+  KnowledgeBaseId String
+  KnowledgeBase KnowledgeBase @relation(fields: [KnowledgeBaseId], references: [id], onDelete: Cascade)
+
+  chunks DocumentChunk[]
+  jobs IngestionJob[]
+  createdAt DateTime @onCreate(now())
+  updatedAt DateTime @onCreate(now()) @onUpdate(now())
+
+  @@index([KnowledgeBaseId])
+  @@index([status])
+}
+
+model DocumentChunk {
+  id String @id @onCreate(uuid())
+  content String
+  chunkIndex Int
+  tokenCount Int?
+  pageNumber Int?
+  embedding Embedding?
+  metadata Json?
+  documentId String
+  document Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  citation Citation[]
+
+  createdAt DateTime @onCreate(now())
+ 
+  @@unique([documentId, chunkIndex])
+}
+
+model Conversation {
+  id String @id @onCreate(uuid())
+  title String @default("New Conversation")
+  KnowledgeBaseId String
+  knowledgeBase KnowledgeBase @relation(fields: [KnowledgeBaseId], references: [id], onDelete: Cascade)
+  messages Message[]
+
+  createdAt DateTime @onCreate(now())
+  updatedAt DateTime @onCreate(now()) @onUpdate(now())
+
+  @@index([KnowledgeBaseId])
+  @@index([updatedAt])
+}
+
+model Message {
+  id String @id @onCreate(uuid())
+  role MessageRole
+  content String
+  model String?
+  inputTokens Int?
+  outputTokens Int?
+  latencyMs Int?
+  conversationId String
+  conversation Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  citation Citation[]
+  createdAt DateTime @onCreate(now())
+ 
+  @@index([conversationId, createdAt])
+}
+
+model Citation {
+  id String @id @onCreate(uuid())
+  similarity Float
+  rank Int
+  excerpt String
+  messageId String
+  message Message @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  chunkId String?
+  chunk DocumentChunk? @relation(fields: [chunkId], references: [id], onDelete: SetNull)
+
+  documentName String
+  pageNumber Int?
+
+  createdAt DateTime @onCreate(now())
+
+  @@unique([messageId,rank])
+  @@index([chunkId])
+}
+
+model IngestionJob {
+  id     String          @id @onCreate(uuid())
+  status IngestionStatus @default(PENDING)
+
+  progress        Int @default(0)
+  totalChunks     Int @default(0)
+  processedChunks Int @default(0)
+  attempts        Int @default(0)
+
+  error String?
+
+  documentId String
+  document   Document @relation(
+    fields: [documentId],
+    references: [id],
+    onDelete: Cascade
+  )
+
+  startedAt   DateTime?
+  completedAt DateTime?
+
+  createdAt DateTime @onCreate(now())
+  updatedAt DateTime @onCreate(now()) @onUpdate(now())
+
+  @@index([documentId])
+  @@index([status])
+}
+
+
+
+model Settings {
+  id String @id @onCreate(uuid())
+
+  chatModel      String @default("gpt-4.1-mini")
+  embeddingModel String @default("text-embedding-3-small")
+
+  chunkSize           Int   @default(800)
+  chunkOverlap        Int   @default(100)
+  topK                Int   @default(5)
+  similarityThreshold Float @default(0.7)
+  temperature         Float @default(0.3)
+
+  showCitations Boolean @default(true)
+  systemPrompt  String?
+
+  knowledgeBaseId String @unique
+  knowledgeBase   KnowledgeBase @relation(
+    fields: [knowledgeBaseId],
+    references: [id],
+    onDelete: Cascade
+  )
+
+  createdAt DateTime @onCreate(now())
+  updatedAt DateTime @onCreate(now()) @onUpdate(now())
+}

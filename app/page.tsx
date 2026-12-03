@@ -1,19 +1,35 @@
-import { Button } from "@/components/ui/button"
+import Link from "next/link"
+import { buttonVariants } from "@/components/ui/button"
 
 export default function Page() {
   return (
-    <div className="flex min-h-svh p-6">
-      <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
-        <div>
-          <h1 className="font-medium">Project ready!</h1>
-          <p>You may now add components and start building.</p>
-          <p>We&apos;ve already added the button component for you.</p>
-          <Button className="mt-2">Button</Button>
+    <main className="flex min-h-svh items-center justify-center px-6 py-16">
+      <section className="flex max-w-lg flex-col items-center gap-6 text-center">
+        <p className="text-sm font-medium text-muted-foreground">KnowledgeAI</p>
+        <h1 className="text-4xl font-semibold tracking-tight">
+          A home for your knowledge.
+        </h1>
+        <p className="text-muted-foreground">
+          Create your account or sign in to access your personal workspace.
+        </p>
+        <div className="flex flex-wrap justify-center gap-3">
+          <Link href="/auth/sign-up" className={buttonVariants({ size: "lg" })}>
+            Get started
+          </Link>
+          <Link
+            href="/auth/sign-in"
+            className={buttonVariants({ variant: "outline", size: "lg" })}
+          >
+            Sign in
+          </Link>
+          <Link
+            href="/dashboard"
+            className={buttonVariants({ variant: "ghost", size: "lg" })}
+          >
+            Dashboard
+          </Link>
         </div>
-        <div className="font-mono text-xs text-muted-foreground">
-          (Press <kbd>d</kbd> to toggle dark mode)
-        </div>
-      </div>
-    </div>
+      </section>
+    </main>
   )
 }
