@@ -3,8 +3,8 @@
 import { useEffect, useState } from "react"
 import type { PDFParse, Screenshot } from "pdf-parse"
 
-export function usePdfPreview(data: Uint8Array) {
-  const [page, setPage] = useState(1)
+export function usePdfPreview(data: Uint8Array, initialPage = 1) {
+  const [page, setPage] = useState(initialPage)
   const [zoom, setZoom] = useState(100)
   const [total, setTotal] = useState(0)
   const [image, setImage] = useState<Screenshot | null>(null)

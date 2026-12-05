@@ -6,8 +6,8 @@ import { Button } from "@/components/ui/button"
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty"
 import { usePdfPreview } from "@/hooks/use-pdf-preview"
 
-export function PdfPreview({ data, name }: { data: Uint8Array; name: string }) {
-  const preview = usePdfPreview(data)
+export function PdfPreview({ data, name, initialPage = 1 }: { data: Uint8Array; name: string; initialPage?: number }) {
+  const preview = usePdfPreview(data, initialPage)
 
   return (
     <div className="flex h-full flex-col bg-muted/40">

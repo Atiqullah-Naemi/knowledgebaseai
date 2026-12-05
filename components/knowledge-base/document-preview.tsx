@@ -9,9 +9,10 @@ import { useDocumentPreview } from "@/hooks/use-document-preview"
 import type { KnowledgeDocument } from "./documents"
 import { PdfPreview } from "./pdf-preview"
 
-export function DocumentPreview({ document, onDownload }: {
+export function DocumentPreview({ document, onDownload, initialPage = 1 }: {
   document: KnowledgeDocument
   onDownload: () => void
+  initialPage?: number
 }) {
   const supported = ["PDF", "TXT", "Markdown"].includes(document.type)
   const preview = useDocumentPreview(document.id, supported)
@@ -49,7 +50,7 @@ export function DocumentPreview({ document, onDownload }: {
               <Button variant="outline" onClick={preview.retry}>Retry preview</Button>
             </Empty>
           ) : preview.pdf ? (
-            <PdfPreview data={preview.pdf} name={document.name} />
+            <PdfPreview data={preview.pdf} name={document.name} initialPage={initialPage} />
           ) : preview.text !== null ? (
             <pre className="m-4 min-h-full rounded-lg border bg-background p-6 font-mono text-sm leading-7 whitespace-pre-wrap break-words sm:p-10">{preview.text}</pre>
           ) : <p role="status" className="p-8 text-muted-foreground">Loading document…</p>}
