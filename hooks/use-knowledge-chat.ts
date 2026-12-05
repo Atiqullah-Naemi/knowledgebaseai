@@ -14,9 +14,9 @@ export type ChatMessage = {
   answer?: ChatAnswer
 }
 
-export function useKnowledgeChat() {
+export function useKnowledgeChat(initialDraft = "") {
   const [messages, setMessages] = useState<ChatMessage[]>([])
-  const [draft, setDraft] = useState("")
+  const [draft, setDraft] = useState(initialDraft)
   const [model, setModel] = useState<ChatRequest["model"]>("gpt-4o-mini")
   const [pending, setPending] = useState(false)
   const [error, setError] = useState<string | null>(null)

@@ -13,8 +13,8 @@ import { ChatConversation } from "./chat-conversation"
 import { ChatReferences } from "./chat-references"
 import { ChatSourceDialog } from "./chat-source-dialog"
 
-export function KnowledgeChat({ name, image }: { name: string; image?: string | null }) {
-  const chat = useKnowledgeChat()
+export function KnowledgeChat({ name, image, initialQuestion = "" }: { name: string; image?: string | null; initialQuestion?: string }) {
+  const chat = useKnowledgeChat(initialQuestion)
   const stored = useStoredDocuments()
   const [source, setSource] = useState<ChatSource | null>(null)
   const [uploaded, setUploaded] = useState(false)

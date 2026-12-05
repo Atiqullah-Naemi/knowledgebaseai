@@ -6,20 +6,24 @@ import { KnowledgeChat } from "@/components/chat/knowledge-chat"
 
 export const metadata = { title: "Chat · KnowledgeAI" }
 
-async function ChatPageContent() {
+type ChatPageProps = { searchParams: Promise<{ question?: string | string[] }> }
+
+async function ChatPageContent({ searchParams }: ChatPageProps) {
   const { data: session, error } = await auth.getSession()
   if (error) throw new Error("Unable to load your session. Please try again.")
   if (!session?.user) redirect("/auth/sign-in?redirectTo=%2Fchat")
+  const { question } = await searchParams
+  const initialQuestion = typeof question === "string" ? question.trim().slice(0, 4000) : ""
 
   return (
     <DashboardSidebarLayout>
       <div className="min-h-svh bg-muted/25 [--primary:var(--color-blue-600)] [--primary-foreground:var(--color-white)] [--ring:var(--primary)]">
-        <KnowledgeChat name={session.user.name} image={session.user.image} />
+        <KnowledgeChat key={initialQuestion} name={session.user.name} image={session.user.image} initialQuestion={initialQuestion} />
       </div>
     </DashboardSidebarLayout>
   )
 }
 
-export default function ChatPage() {
-  return <Suspense fallback={<p role="status" className="p-8">Loading your chat…</p>}><ChatPageContent /></Suspense>
+export default function ChatPage(props: ChatPageProps) {
+  return <Suspense fallback={<p role="status" className="p-8">Loading your chat…</p>}><ChatPageContent {...props} /></Suspense>
 }

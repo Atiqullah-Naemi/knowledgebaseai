@@ -3,6 +3,7 @@ import { redirect } from "next/navigation"
 import { auth } from "@/lib/auth/server"
 import { DashboardSidebarLayout } from "@/components/dashboard/dashboard-sidebar"
 import { DashboardHeader } from "@/components/dashboard/dashboard-header"
+import { DashboardContent } from "@/components/dashboard/dashboard-content"
 
 export const metadata = { title: "Dashboard · KnowledgeAI" }
 
@@ -14,6 +15,7 @@ async function Dashboard() {
   return (
     <div className="min-h-svh bg-muted/30">
       <DashboardHeader name={session.user.name} image={session.user.image} />
+      <DashboardContent />
     </div>
   )
 }
