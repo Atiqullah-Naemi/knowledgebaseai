@@ -10,17 +10,17 @@ export function RecentActivity({ documents, loading, unavailable }: {
   unavailable: boolean
 }) {
   return (
-    <Card className="min-w-0 gap-0 shadow-sm">
-      <CardHeader className="min-h-12 items-center border-b">
-        <CardTitle><h2>Recent Activity</h2></CardTitle>
+    <Card className="min-h-94 min-w-0 gap-0 py-0 shadow-sm">
+      <CardHeader className="min-h-13 items-center border-b px-5 py-3">
+        <CardTitle><h2 className="text-lg font-semibold tracking-tight">Recent Activity</h2></CardTitle>
       </CardHeader>
-      <CardContent className="pt-1">
+      <CardContent className="px-5 pb-2">
         {loading || unavailable || !documents.length ? (
           <DashboardListState loading={loading} unavailable={unavailable} title="Your activity starts here" description="Recent document uploads will appear here as you build your knowledge base." />
         ) : (
           <ul className="divide-y divide-border/60">
             {documents.map((document) => (
-              <li key={document.key} className="flex items-start gap-4 py-3">
+               <li key={document.key} className="flex min-h-16 items-center gap-4 py-3">
                 <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/6 text-primary">
                   <Upload aria-hidden="true" className="size-5" />
                 </div>

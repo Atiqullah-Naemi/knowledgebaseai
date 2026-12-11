@@ -2,7 +2,7 @@ import { Suspense } from "react"
 import { redirect } from "next/navigation"
 import { auth } from "@/lib/auth/server"
 import { DashboardSidebarLayout } from "@/components/dashboard/dashboard-sidebar"
-import { DashboardHeader } from "@/components/dashboard/dashboard-header"
+import { DashboardHeader } from "@/components/shared/header"
 import { DashboardContent } from "@/components/dashboard/dashboard-content"
 
 export const metadata = { title: "Dashboard · KnowledgeAI" }
@@ -13,7 +13,7 @@ async function Dashboard() {
   if (!session?.user) redirect("/auth/sign-in?redirectTo=%2Fdashboard")
 
   return (
-    <div className="min-h-svh bg-muted/30">
+    <div className="min-h-svh bg-background">
       <DashboardHeader name={session.user.name} image={session.user.image} />
       <DashboardContent />
     </div>

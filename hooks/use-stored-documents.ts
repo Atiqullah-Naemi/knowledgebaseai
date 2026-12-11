@@ -13,7 +13,7 @@ function toDocument(document: StoredDocument): KnowledgeDocument {
     id: document.key, name: document.name,
     type: extension === "pdf" ? "PDF" : extension === "docx" ? "DOCX" : extension === "md" ? "Markdown" : "TXT",
     size: `${(document.size / 1024 / 1024).toFixed(2)} MB`,
-    uploaded: document.uploadedAt,
+    uploaded: uploaded.toISOString(),
     date: uploaded.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }),
     time: uploaded.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" }),
     status: "Uploaded", chunks: null,

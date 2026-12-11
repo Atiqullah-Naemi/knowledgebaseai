@@ -1,5 +1,5 @@
 import { Bell, Search } from "lucide-react"
-import { AccountMenu } from "@/components/dashboard/account-menu"
+import { AccountMenu } from "@/components/shared/account-menu"
 import { Button } from "@/components/ui/button"
 import {
   InputGroup,

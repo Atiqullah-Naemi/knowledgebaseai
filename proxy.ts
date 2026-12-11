@@ -7,5 +7,7 @@ export default auth.middleware({
 
 export const config = {
   // Document and chat routes authenticate in Elysia and return JSON errors to Eden.
-  matcher: ["/((?!api/(?:documents|chat)(?:/|$)|_next/static|_next/image|favicon.ico).*)"],
+  matcher: [
+    "/((?!api|_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)",
+  ],
 }

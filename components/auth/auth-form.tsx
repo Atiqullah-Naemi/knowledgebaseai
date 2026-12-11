@@ -25,6 +25,7 @@ import {
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Spinner } from "@/components/ui/spinner"
+import Image from "next/image"
 
 const views = {
   "sign-in": {
@@ -149,6 +150,13 @@ export function AuthForm({ view }: { view: AuthView }) {
                   disabled={pending}
                   onClick={googleSignIn}
                 >
+                  <Image
+                    src="/google-icon.svg"
+                    width={20}
+                    height={20}
+                    alt="google icon"
+                    unoptimized
+                  />{" "}
                   Continue with Google
                 </Button>
                 <FieldSeparator>Or continue with email</FieldSeparator>

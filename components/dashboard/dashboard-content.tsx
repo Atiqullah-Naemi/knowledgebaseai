@@ -14,7 +14,7 @@ export function DashboardContent() {
   const unavailable = !!error && !documents.length
 
   return (
-    <main className="mx-auto flex max-w-[1700px] flex-col gap-7 px-5 py-7 [--primary:var(--color-blue-600)] [--primary-foreground:var(--color-white)] [--ring:var(--primary)] sm:px-8">
+    <main className="mx-auto flex max-w-[1700px] flex-col gap-7 px-4 py-7 [--primary:var(--color-blue-600)] [--primary-foreground:var(--color-white)] [--ring:var(--primary)] sm:px-6 lg:px-7">
       {error && (
         <Alert variant="destructive">
           <AlertTitle>Something went wrong</AlertTitle>

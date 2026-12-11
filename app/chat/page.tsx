@@ -18,7 +18,7 @@ async function ChatPageContent({ searchParams }: ChatPageProps) {
   return (
     <DashboardSidebarLayout>
       <div className="min-h-svh bg-muted/25 [--primary:var(--color-blue-600)] [--primary-foreground:var(--color-white)] [--ring:var(--primary)]">
-        <KnowledgeChat key={initialQuestion} name={session.user.name} image={session.user.image} initialQuestion={initialQuestion} />
+        <KnowledgeChat key={`${session.user.id}:${initialQuestion}`} userId={session.user.id} name={session.user.name} image={session.user.image} initialQuestion={initialQuestion} />
       </div>
     </DashboardSidebarLayout>
   )

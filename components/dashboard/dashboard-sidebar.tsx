@@ -21,7 +21,7 @@ import {
 const upcomingItems = [
   { label: "Knowledge Base", icon: Layers, href: "/knowledge-base" },
   { label: "AI Chat", icon: MessageSquare, href: "/chat" },
-  { label: "Settings", icon: Settings, href: null },
+  { label: "Settings", icon: Settings, href: "/settings" },
 ]
 
 function DashboardSidebar() {

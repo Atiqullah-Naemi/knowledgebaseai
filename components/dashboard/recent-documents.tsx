@@ -11,7 +11,7 @@ import { DashboardListState } from "./dashboard-list-state"
 function RecentDocumentRow({ document, onDownload }: { document: DashboardDocument; onDownload: (key: string) => void }) {
   const extension = document.name.split(".").pop()?.toUpperCase() ?? "FILE"
   return (
-    <li className="flex items-center gap-4 py-3">
+    <li className="flex min-h-16 items-center gap-4 py-2.5">
       <div className={cn("flex size-11 shrink-0 flex-col items-center justify-center gap-0.5 rounded-xl", extension === "PDF" ? "bg-destructive/8 text-destructive" : "bg-primary/8 text-primary")}>
         <FileText aria-hidden="true" className="size-4" />
         <span className="text-[9px] font-medium">{extension}</span>
@@ -50,16 +50,16 @@ export function RecentDocuments({ documents, loading, unavailable, onDownload }:
   onDownload: (key: string) => void
 }) {
   return (
-    <Card className="min-w-0 gap-0 shadow-sm">
-      <CardHeader className="items-center border-b">
-        <CardTitle><h2>Recent Documents</h2></CardTitle>
+    <Card className="min-h-94 min-w-0 gap-0 py-0 shadow-sm">
+      <CardHeader className="min-h-13 items-center border-b px-5 py-3">
+        <CardTitle><h2 className="text-lg font-semibold tracking-tight">Recent Documents</h2></CardTitle>
         <CardAction>
           <Button variant="link" size="sm" render={<Link href="/knowledge-base" />}>
             View all<ArrowRight aria-hidden="true" data-icon="inline-end" />
           </Button>
         </CardAction>
       </CardHeader>
-      <CardContent className="pt-1">
+      <CardContent className="px-5 pb-2">
         {loading || unavailable || !documents.length ? (
           <DashboardListState loading={loading} unavailable={unavailable} title="No documents yet" description="Upload your first document in Knowledge Base to start asking questions." />
         ) : (

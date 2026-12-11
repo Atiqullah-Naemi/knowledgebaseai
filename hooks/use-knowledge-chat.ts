@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react"
 import { api } from "@/lib/api/client"
+import { useChatHistory } from "@/hooks/use-chat-history"
 
 export type ChatRequest = Parameters<typeof api.api.chat.post>[0]
 export type ChatAnswer = NonNullable<Awaited<ReturnType<typeof api.api.chat.post>>["data"]>
@@ -14,8 +15,8 @@ export type ChatMessage = {
   answer?: ChatAnswer
 }
 
-export function useKnowledgeChat(initialDraft = "") {
-  const [messages, setMessages] = useState<ChatMessage[]>([])
+export function useKnowledgeChat(userId: string, initialDraft = "") {
+  const { messages, setMessages, ready, storageError } = useChatHistory(userId)
   const [draft, setDraft] = useState(initialDraft)
   const [model, setModel] = useState<ChatRequest["model"]>("gpt-4o-mini")
   const [pending, setPending] = useState(false)
@@ -26,7 +27,7 @@ export function useKnowledgeChat(initialDraft = "") {
 
   async function send(value = draft) {
     const question = value.trim()
-    if (!question || question.length > 4000 || controller.current) return
+    if (!ready || !question || question.length > 4000 || controller.current) return
     const request = new AbortController()
     controller.current = request
     const userMessage: ChatMessage = { id: crypto.randomUUID(), role: "user", content: question, createdAt: new Date().toISOString() }
@@ -61,12 +62,12 @@ export function useKnowledgeChat(initialDraft = "") {
   }
 
   function reset() {
-    if (controller.current) return
+    if (!ready || controller.current) return
     setMessages([])
     setDraft("")
     setError(null)
   }
 
   const latest = [...messages].reverse().find((message) => message.answer)?.answer
-  return { messages, draft, setDraft, model, setModel, pending, error, send, reset, latest }
+  return { messages, draft, setDraft, model, setModel, pending, error, send, reset, latest, ready, storageError }
 }

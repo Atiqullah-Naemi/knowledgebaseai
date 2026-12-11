@@ -63,9 +63,8 @@ export function AccountMenu({ name, image }: { name: string; image?: string | nu
             <DropdownMenuItem render={<Link href="/account" />}>
               <UserRound aria-hidden="true" /> Account
             </DropdownMenuItem>
-            <DropdownMenuItem disabled title="Settings are coming soon">
+            <DropdownMenuItem render={<Link href="/settings" />}>
               <Settings aria-hidden="true" /> Settings
-              <span className="ml-auto text-xs text-muted-foreground">Soon</span>
             </DropdownMenuItem>
           </DropdownMenuGroup>
           <DropdownMenuSeparator />
