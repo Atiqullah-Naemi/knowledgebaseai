@@ -71,7 +71,7 @@ export function useStoredDocuments() {
     setDeleting(key)
     setError(null)
     try {
-      const { data, error } = await api.api.documents.delete({ query: { key } })
+      const { data, error } = await api.api.documents.delete(undefined, { query: { key } })
       if (error || !data?.deleted) throw new Error(error?.status === 401 ? "Sign in to delete documents." : "Unable to delete this document. Please retry.")
       generation.current += 1
       setLoading(false)
